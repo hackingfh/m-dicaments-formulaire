@@ -1,0 +1,32 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Liste des Médicaments</h3>
+  <a class="btn btn-success" routerLink="/medicaments/ajouter">+ Ajouter</a>
+</div>
+
+<input type="text" class="form-control mb-3" placeholder="Rechercher par nom..." [(ngModel)]="search">
+
+<table class="table table-bordered table-striped">
+  <thead class="table-light">
+    <tr>
+      <th>Nom</th>
+      <th>Fabricant</th>
+      <th>Dose</th>
+      <th>Prix</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let m of filterMedicaments((medicaments$ | async) || [])">
+      <td>{{ m.nom }}</td>
+      <td>{{ m.fabricant }}</td>
+      <td>{{ m.dose }}</td>
+      <td>{{ m.prix}} DT</td>
+      <td>{{ m.description }}</td>
+      <td>
+        <button class="btn btn-sm btn-primary me-2" (click)="onEdit(m.id!)">Modifier</button>
+        <button class="btn btn-sm btn-danger" (click)="onDelete(m.id!)">Supprimer</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

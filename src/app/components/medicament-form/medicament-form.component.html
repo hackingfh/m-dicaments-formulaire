@@ -1,0 +1,40 @@
+<div class="card">
+  <div class="card-body">
+    <h4>{{ editMode ? 'Modifier' : 'Ajouter' }} un Médicament</h4>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label">Nom *</label>
+        <input type="text" class="form-control" formControlName="nom" required>
+        <div *ngIf="form.get('nom')?.touched && form.get('nom')?.invalid" class="text-danger">
+          Le nom est obligatoire
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Fabricant</label>
+          <input type="text" class="form-control" formControlName="fabricant">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Dose</label>
+          <input type="text" class="form-control" formControlName="dose">
+        </div>
+        <div class="col-md-4 mb-3" >
+          <label class="form-label">Prix (DT)</label>
+          <input type="number" class="form-control" formControlName="prix">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" rows="3" formControlName="description"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary me-2" [disabled]="form.invalid">
+          {{ editMode ? 'Enregistrer' : 'Ajouter' }}
+      </button>
+
+      <a routerLink="/medicaments" class="btn btn-secondary">Annuler</a>
+    </form>
+  </div>
+</div>
